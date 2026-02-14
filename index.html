@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>SUZUKI Manager</title>
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#2c3e50">
+    <link rel="apple-touch-icon" href="icon.png">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <section id="home-page" class="page-content">
+        <div class="hero-container">
+            <div class="logo-wrapper" onclick="showPage('main-menu')">
+                <img src="logo.png" alt="SUZUKI" class="huge-logo" onerror="this.style.display='none'; document.getElementById('logo-fallback').style.display='flex'">
+                <div id="logo-fallback" class="huge-logo" style="display:none; background:#2c3e50; color:white; align-items:center; justify-content:center; border-radius:40px; font-weight:bold; font-size:40px;">SUZUKI</div>
+            </div>
+            <h1>SUZUKI Manager</h1>
+            <p> </p>
+        </div>
+    </section>
+
+    <section id="main-menu" class="page-content hidden">
+        <div class="header">
+             <button class="btn-back" onclick="showPage('home-page')"> </button>
+             <span class="title"></span>
+        </div>
+        <div class="menu-grid">
+            <div class="menu-item green" onclick="openRecord()">  </div>
+            <div class="menu-item blue" onclick="showPage('history-page')">  </div>
+            <div class="menu-item orange" onclick="showPage('external-page')">  </div>
+            <div class="menu-item purple" onclick="showPage('profits-page')"> </div>
+        </div>
+    </section>
+
+    <section id="record-page" class="page-content hidden">
+        <div class="header"><button class="btn-back" onclick="showPage('main-menu')"> </button></div>
+        <div class="card">
+            <h3 id="record-title"> </h3>
+            <input type="hidden" id="edit-id">
+            <input type="number" id="amount" placeholder="" inputmode="numeric">
+            <select id="type" onchange="checkType()">
+                <option value="income"> ()</option>
+                <option value="expense"></option>
+            </select>
+            <div id="expense-reason-box" class="hidden">
+                <input type="text" id="reason" placeholder=" ( ...)">
+            </div>
+            <button class="btn-confirm" onclick="saveData()"> </button>
+        </div>
+    </section>
+
+    <section id="history-page" class="page-content hidden">
+        <div class="header"><button class="btn-back" onclick="showPage('main-menu')"> </button></div>
+        <div id="days-container"></div>
+    </section>
+
+    <section id="day-details-page" class="page-content hidden">
+        <div class="header"><button class="btn-back" onclick="showPage('history-page')"> </button></div>
+        <h3 id="current-day-title" style="text-align:center"></h3>
+        <div id="details-list"></div>
+    </section>
+
+    <section id="profits-page" class="page-content hidden">
+        <div class="header"><button class="btn-back" onclick="showPage('main-menu')"> </button></div>
+        <div class="card">
+            <div class="profit-summary">
+                <span id="profit-label">  : <strong id="total-profits-val">0</strong></span>
+                <select id="month-filter" onchange="renderProfits()"></select>
+            </div>
+            <table class="profit-table" id="profit-table-el" style="display:none;">
+                <thead><tr><th></th><th></th><th></th></tr></thead>
+                <tbody id="profits-body"></tbody>
+            </table>
+        </div>
+    </section>
+
+    <section id="external-page" class="page-content hidden">
+        <div class="header"><button class="btn-back" onclick="showPage('main-menu')"> </button></div>
+        <div class="card">
+            <h3>   </h3>
+            <textarea id="external-text" rows="8" placeholder="   ..."></textarea>
+            <button class="btn-confirm" onclick="quickAdd()">  </button>
+        </div>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+</html>
